@@ -1231,13 +1231,13 @@ window.__initBg = function(){
   const group = new THREE.Group();
   scene.add(group);
 
-  const NODE_COUNT = window.innerWidth < 700 ? 110 : 230;
+  const NODE_COUNT = window.innerWidth < 700 ? 60 : 140;
   const positions = [];
   const nodeGeo = new THREE.BufferGeometry();
   const nodeArray = new Float32Array(NODE_COUNT * 3);
 
   for(let i=0;i<NODE_COUNT;i++){
-    const r = 10 * Math.cbrt(Math.random());
+    const r = 9 * Math.cbrt(Math.random());
     const theta = Math.random()*Math.PI*2;
     const phi = Math.acos((Math.random()*2)-1);
     const x = r*Math.sin(phi)*Math.cos(theta);
@@ -1261,7 +1261,7 @@ window.__initBg = function(){
 
   // connecting lines between nearby nodes
   const linePositions = [];
-  const MAX_DIST = 3.2;
+  const MAX_DIST = 2.6;
   for(let i=0;i<positions.length;i++){
     for(let j=i+1;j<positions.length;j++){
       if(positions[i].distanceTo(positions[j]) < MAX_DIST){
@@ -1272,13 +1272,13 @@ window.__initBg = function(){
   }
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
-  const lineMat = new THREE.LineBasicMaterial({ color:0x28e0c9, transparent:true, opacity:0.18 });
+  const lineMat = new THREE.LineBasicMaterial({ color:0x28e0c9, transparent:true, opacity:0.12 });
   const lines = new THREE.LineSegments(lineGeo, lineMat);
   group.add(lines);
 
   // faint outer sphere of dust
   const dustGeo = new THREE.BufferGeometry();
-  const DUST = 450;
+  const DUST = 300;
   const dustArr = new Float32Array(DUST*3);
   for(let i=0;i<DUST;i++){
     const r = 16 + Math.random()*10;
@@ -1538,7 +1538,7 @@ window.__initBg = function(){
       m.dustMat.color.set(0x8c8166); m.dustMat.opacity = 0.55;
     } else {
       m.nodeMat.color.set(0xffb62e); m.nodeMat.size = 0.11; m.nodeMat.opacity = 0.85; m.nodeMat.blending = THREE.AdditiveBlending;
-      m.lineMat.color.set(0x28e0c9); m.lineMat.opacity = 0.18;
+      m.lineMat.color.set(0x28e0c9); m.lineMat.opacity = 0.12;
       m.dustMat.color.set(0x2c3550); m.dustMat.opacity = 0.5;
     }
     m.nodeMat.needsUpdate = true;
