@@ -1,3 +1,578 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Untitled notebook
+Untitled notebook
+Uploading Folders to GitHub
+Publishing Conceptual Theories
+Grade Percentage Calculator
+Gullu Fan Club Names
+E. coli Replication Rate
+Link Aadhaar Email
+One-Shots vs. Regular Classes
+SIH Results Status
+Python vs. Mojo and Rattle
+Robotics RL Roadmap
+Bigg Boss Voting Trends
+CUET 2027 Agriculture Roadmap
+Robot RL Training
+Mars Rover Return Calculation
+Wi-Fi Password Retrieval
+IISc Research Hackathon Search
+Vahan API Access Restrictions
+Types of Coal Mines
+Vidya Setu Platform Audit
+GATE Geotech & Mapping Subjects
+NPTEL Course Selection
+China Post Tracking
+Vidya Setu ML Analysis
+Lenovo Legion Key Drop
+Push Project to GitHub via VS Code
+Installing VS Code
+Run Offline Guide
+ML vs. CrewAI Courses
+Conversation with Gemini
+Hey, I can't upload this zip file as it is in GitHub because after unzipping this zip file, I can easily upload in GitHub the HTML file, but the asset file I can't upload this as it is. It's divided in every single photo a different file. So how can I upload this upload this as it is?
+
+You are running into a common limitation of GitHub's web interface: when you use the "choose your files" file picker, it won't let you select a folder directly—it opens the folder and makes you pick the individual .webp files inside assets/certs/ and assets/img/.
+
+Here are the two easiest ways to upload the entire folder structure as-is, without having to upload each image one by one:
+
+Method 1: Drag and Drop in the Browser (Fastest)
+GitHub's web uploader actually supports nested folders if you drag and drop them instead of using the file picker button:
+
+Unzip portfolio-site.zip on your HP Victus laptop.
+
+Open your GitHub repository in your browser and click Add file → Upload files.
+
+Open File Explorer, go inside the unzipped folder, and select both index.html and the assets folder together.
+
+Drag them directly onto the "Drag files here to add them to your repository" box in your browser.
+
+GitHub will automatically detect all 17 .webp images inside assets/certs/ and assets/img/ and preserve the exact folder paths. Wait for the progress bars to finish, then click Commit changes.
+
+(Note: Because you have fewer than 100 files—21 entries total—this fits easily within GitHub's web upload limit.)   
+portfolio-site.zip
+
+Method 2: Push via Git (Best for Future Updates)
+Since you already use Git/WSL, pushing from your terminal gives you full control and makes updating your portfolio later much easier:
+
+Unzip portfolio-site.zip into a local folder.
+
+Open Git Bash or your WSL terminal inside that unzipped folder (where index.html and assets/ sit).
+
+Run:
+
+Bash
+git init
+git add .
+git commit -m "Initial portfolio upload"
+git branch -M main
+git remote add origin https://github.com/Mainak-06/<your-repo-name>.git
+git push -u origin main
+(Replace <your-repo-name> with the actual name of your repository on GitHub.)
+
+Once either method finishes, verify in your GitHub repo that you see index.html alongside an assets folder containing certs/ and img/. Then your image paths will work automatically when you deploy via GitHub Pages or Render.
+
+Oh, okay, upload successfully, but one thing I need to change or change of fix, that is everything is fine, totally working 100 and 1000% working. But in HTML, I think I want to do two things changes. One thing, you see a live moving design in the background. Design like a neural network or something, no, it's not a neural network, but looking like this also or a particle like this type of design. Same design, I need same design, but more. I need more this design more in the background. Currently it is little not completed. You understand what I mean? Currently it is look like many gaps in between this. Not overloaded, but just little more add this type of thing.
+
+Python
+import zipfile
+import os
+
+with zipfile.ZipFile('portfolio-site.zip', 'r') as z:
+    z.extractall('extracted_site')
+
+with open('extracted_site/index.html', 'r', encoding='utf-8') as f:
+    html = f.read()
+
+print("Length of index.html:", len(html))
+# Find canvas or animation/particle/neural network related code
+import re
+for m in re.finditer(r'(canvas|particle|node|link|connect|network|ctx\.|requestAnimationFrame)', html, re.IGNORECASE):
+    start = max(0, m.start() - 100)
+    end = min(len(html), m.end() + 100)
+    print(f"--- Match at {m.start()} ({m.group(0)}) ---")
+    print(html[start:end])
+    if m.start() > 50000: # limit early spam
+        break
+
+Code output
+Length of index.html: 100888
+--- Match at 971 (link) ---
+scription" content="Machine learning and data projects, hackathon selections and certifications.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'
+--- Match at 1347 (link) ---
+dia('(prefers-reduced-motion: reduce)').matches&&!matchMedia('(pointer:coarse)').matches;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gs
+--- Match at 1360 (connect) ---
+-reduced-motion: reduce)').matches&&!matchMedia('(pointer:coarse)').matches;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" cross
+--- Match at 1407 (link) ---
+('(pointer:coarse)').matches;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href=
+--- Match at 1420 (connect) ---
+arse)').matches;</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/port
+--- Match at 1476 (link) ---
+ttps://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high">
+<link rel="preload" 
+--- Match at 1561 (link) ---
+ crossorigin>
+<link rel="preload" as="image" href="assets/img/portrait.webp" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;
+--- Match at 1816 (link) ---
+ins+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&
+--- Match at 2885 (canvas) ---
+--amber); color:#0a0a0a; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- background canvas ---------- */
+  #bg-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+   
+--- Match at 2912 (canvas) ---
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- background canvas ---------- */
+  #bg-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    z-index:0;
+    display:blo
+--- Match at 4813 (link) ---
+t-hi);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span{ color:var(--amber); }
+  .navlinks{ display:flex; gap:34px; }
+  .navlinks a{
+    font-family:'JetBrains Mono', monospace;
+    font-si
+--- Match at 4852 (link) ---
+nter; gap:8px;
+  }
+  .logo span{ color:var(--amber); }
+  .navlinks{ display:flex; gap:34px; }
+  .navlinks a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px; color:var(--text-mid);
+    l
+--- Match at 5042 (link) ---
+xt-mid);
+    letter-spacing:.03em;
+    transition:color .25s ease;
+    position:relative;
+  }
+  .navlinks a:hover{ color:var(--amber); }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ----
+--- Match at 5111 (link) ---
+  position:relative;
+  }
+  .navlinks a:hover{ color:var(--amber); }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh; min-height:1
+--- Match at 5802 (link) ---
+t:15px;
+    background:var(--amber);
+    margin-left:2px;
+    vertical-align:middle;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-size:clamp(
+--- Match at 5847 (link) ---
+in-left:2px;
+    vertical-align:middle;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero h1{
+    font-size:clamp(38px, 5.6vw, 74px);
+    line-height:1.03;
+   
+--- Match at 14201 (link) ---
+der:1px solid var(--line); border-radius:6px; padding:4px 9px; color:var(--text-lo);
+  }
+  .project-links{ display:flex; gap:18px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .project-link
+--- Match at 14301 (link) ---
+links{ display:flex; gap:18px; font-family:'JetBrains Mono',monospace; font-size:12px; }
+  .project-links a{ color:var(--text-mid); display:flex; align-items:center; gap:6px; transition:color .25s; }
+  .p
+--- Match at 14412 (link) ---
+lor:var(--text-mid); display:flex; align-items:center; gap:6px; transition:color .25s; }
+  .project-links a:hover{ color:var(--amber); }
+
+  /* ---------- timeline ---------- */
+  .timeline{ position:relat
+--- Match at 17693 (link) ---
+t-cell p{ color:var(--text-mid); max-width:520px; margin:0 auto 34px; line-height:1.7; }
+  .contact-links{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    padding:34px 40p
+--- Match at 33169 (link) ---
+== */
+  .nav-burger{ display:none; }
+  .m-menu{ display:none; }
+  @media (max-width:900px){
+    .navlinks{ display:none; }
+    nav{ padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 12px; gap:10px; 
+--- Match at 35898 (link) ---
+px 22px; }
+    .project-thumb{ height:190px; }
+    .contact-cell{ padding:44px 20px; }
+    .contact-links{ gap:12px; } .contact-links .btn{ flex:1 1 130px; justify-content:center; }
+    .pd-close{ width:4
+--- Match at 35926 (link) ---
+b{ height:190px; }
+    .contact-cell{ padding:44px 20px; }
+    .contact-links{ gap:12px; } .contact-links .btn{ flex:1 1 130px; justify-content:center; }
+    .pd-close{ width:44px; height:44px; }
+    foot
+--- Match at 37940 (canvas) ---
+">df<span>.</span>portfolio<span>()</span></div><div class="intro-line"><i></i></div></div></div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div id="scroll-pro
+--- Match at 37954 (canvas) ---
+pan>portfolio<span>()</span></div><div class="intro-line"><i></i></div></div></div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div id="scroll-progress"></div>
+
+--- Match at 37964 (canvas) ---
+lio<span>()</span></div><div class="intro-line"><i></i></div></div></div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div id="scroll-progress"></div>
+<div class
+--- Match at 38245 (link) ---
+"></div>
+
+<nav>
+  <div class="logo">df<span>.</span>portfolio<span>()</span></div>
+  <div class="navlinks">
+    <a href="#about">01_about</a>
+    <a href="#skills">02_skills</a>
+    <a href="#projects">03
+--- Match at 45888 (link) ---
+r BI</span><span>Data Viz</span><span>Sports Analytics</span></div>
+            <div class="project-links"><a href="#">↗ Live Demo</a><a href="#">⌥ GitHub</a></div>
+          </div>
+        </div>
+       
+--- Match at 46706 (link) ---
+ck"><span>Python</span><span>KNN</span><span>Streamlit</span></div>
+            <div class="project-links"><a href="https://heart-strok-risk-prediction-3ahkrjaps6qwrul3chfku6.streamlit.app/" target="_blan
+--- Match at 47757 (link) ---
+ndom Forest</span><span>FastAPI</span><span>JavaScript</span></div>
+            <div class="project-links"><a href="https://mind-matrix-hyf4.onrender.com/" target="_blank" rel="noopener noreferrer">↗ Live
+--- Match at 48767 (link) ---
+ic Regression</span><span>TF-IDF</span><span>Streamlit</span></div>
+            <div class="project-links"><a href="https://mood-reader-fa9ex5iugtmnkhurjna5pp.streamlit.app/" target="_blank" rel="noopener
+--- Match at 49489 (network) ---
+-tag">DATA PLATFORM</span>
+            <h3>EV Sarathi India</h3>
+            <p>India’s EV charging network visualised: maps of 36 states and 724 districts, route planning, charging-gap analysis, 2030 foreca
+--- Match at 49758 (link) ---
+span>JavaScript</span><span>FastAPI</span><span>SQLite</span></div>
+            <div class="project-links"><a href="https://ev-sarthi.onrender.com/" target="_blank" rel="noopener noreferrer">↗ Live Demo</
+--- Match at 50750 (link) ---
+ech</span><span>Data Engineering</span><span>ML Models</span></div>
+            <div class="project-links"><a href="https://vidyasetu.eastasia.cloudapp.azure.com/index.html" target="_blank" rel="noopener 
+
+https://lh3.googleusercontent.com/gg/AATV_T5qMcYAY0Rm6hRyixs4NEo6vdRAkkTEXFEEmO74RSl19myDe1nZsq7N1jpDgOGuvFYumMAv2YyByE5Xp31s6yzp-5trJLHvvZARBXGZkuSADlshtlZPlyOA2a821A2nN9nmUB_nVuVXqQFUwcq2UQPOxVVdDXtEnPSEKxTsqGD8zOP5NOA6n4Lz0w4w65J9F3ahVyGdK3HODA-9DiKTUMly8UOEKVCTg5ZyfVSsDc8Wf1i4gJI-om3IXEBmdhvkHM1KMBFYUey-WVcgl2jnszj8s2sQMA4gXOVi0sVOEMPX8FFHFcZfzzsv4Rxe7ASSdEva6yG-GPuCPW7oEIG7kuOF=s1600
+https://lh3.googleusercontent.com/gg/AATV_T7HQzvKy3YWssir0cp9rvCgJGqK439Bn9k8YZYwbBru9EoTt_dJ-Eb3V37YYCnrONzGcJrr9ro6VD6ajMCm5B8qWvslhk-NDuFrs7TGnTBVbioA95jF1m1-Ads_X7OUNX-jiNLiZ88jFmwDTFTB8KdDFDquskp7HDQh8dP0fPmjpSbVEdxjc7MGYLR7eQqQs_LmCLQvQSPmDIyPHmK3txtlIRQJy1Z509_TqBI3AwRV-zE2dI0c_zAdjGZYbLNEKjclwSLrUpf4EnStI4jzVgkaCQ2TK3dS-m6i-CkrW846pl7z2xQ0n67BzYL5KyDtCg8pmQDHd8DSosQUgmQEv6r0=s1600
+https://lh3.googleusercontent.com/gg/AATV_T584zc2tvwLF_tY8d0UEdkV4Eq5NxVz8Ov0T7REHEQH6gIjKvrehHnel9crF2i6MsPt8G19B38OWYnU2hphI2wKgh-hmKFfbUICy5ceNodvP0MqxEJ-0-Fdh_iJtL8JcH8eNxDCm_poU0ccL7gCvHkAl51l67JUr6w3EnOKpJr9Y6NPaMerr3kye0E4M3-5la4Cx0Mzxz_hcmGhn6LOt9ZKJI1h2aWKdoIG7At3YVpPFUK1_GCCS3PHk9TU3gzJv73dkSE8d8098pkFJPhaP_VqplzL4TPCC6F8YvVRuidJj50_4rKVTc1k0bEl24XVwjLHYCdx8tQZgwQHD7GQLZI=s1600
+https://lh3.googleusercontent.com/gg/AATV_T5fSetZ9EOa5yGuNVGGlwrWOmgJVbh8Bk0X6E5W09wTSNO4HBzq940jaipmP4bdF2WukKppsOQF1ahVcT8zryQ0iohykyKpP20HkxWxOggJVC7_yw9S7zeeKzpigOsQOmlPuXQ9NZoPDnIcyfFP-XwArIcJ47ce6u3qvqr1LKI63unXoGj8LwRV6y8eX0g31ZnzXQkvKagtb1yircTUQEKIfEOhrPBcKnkJ7Vjsaob-fMwzUs30gCJfJuwsy4AvJf71K4Me31aziVq6FYzRkwaCiOIw5Zqkj9WmBdO7uERQy4StOk55y9KRqzKk7VQ14iC6eBdEutbxsrzXssO1NdUk=s1600
+https://lh3.googleusercontent.com/gg/AATV_T5IC7hVFqMOpbd5x83cKMYOUfk79h7e_CSog5QnjyaoHV1iFTfEveDCoW-TZcoLwvFFaGEqPSSoqC0pSvUxP75bxXyvjLazveahPflwALD77bCMVfvTG8v2pV2q9kXBNzigoD-o9_gZrJW171RhhL_0UkxUimEuy6iI3VWDm-sWJUtlLhD-GCWrWbqwRDSTDzS-jW6McVZFAQAT76hXHy5OXBFnhY3PzcU6xQb4FKhgHrHACOhMviKYf-wqFKILmeBKA3yjNQTRgW29tYAlYdzO9Ui7rLshvJhJNhv_A6WMAOB8D7AhjT03k881r8wrqtCqehv8j4sIECSXJsnzTiI=s1600
+https://lh3.googleusercontent.com/gg/AATV_T6BjbijJyxjC06i3xEuRRtu0W2VM-9SUoatxpDSJPuf5wwA7zTuoHG-ORBkhxtFgTkwomVSnXZAV1jNM4gKu7B3bpZxuenBQnR28AgRFRG6bdp8v-MpK18VAxfgG1aoq1CRcnB6_CYCataZEvtzp8z2fi4xNuBTwyQN6sk-E3NyywUkFjFDtXbgeM72ocDTQzc35Dxz0tukGIvTDvDBGW4Upi5f7hkAdJ0KP0ny0qP3Du-H2R4Gpn7G94i4mdXielBd4fpmq2Dc10ccyMeG3KSNUDE9APmrMkLIg7agn3Q243eYmWNczOsUS-Y19F1Ge_PXCloDYWuIZLH-VqA9xMJ4=s1600
+https://lh3.googleusercontent.com/gg/AATV_T6hDLX9eHBTPKLHMsR9M2CAK1EbrlGRdiqggw-uo3y9MX28CIkATxFcJklg2PHolsGQIKRnVmo4CR6E41Bee5wI3QrDZ_povRirIG5eL1Whv98IYnhgdbjP68mrd0wIs3h3UrL4DBTCKJyr3tv_-FgGye5su8lEgnltqu5gNTsX3YghQ7kb6Epl1Xq0eIYAjDKs91s7IHg3pjn81qnH0xqETj6js-wDFV2kxqGE7mkb_eI0hYN4qymJKI9CFDEQ5dxBOeopNp-o9quPmK58HAyXsc7gf3SUhnWeb8Ey5vkG3kxm3zB1qqagmm6kRbc6INC0Ln5WTMhXqMvs1UTiPm13=s1600
+https://lh3.googleusercontent.com/gg/AATV_T6hKOUKUu-fJ85qhIeXA8ddBnh0wmpo5K33eyv1Ht3gaWH_-voUtEuNxrtUgw22pthqbzZqa24aiGUieeDJ2Faxt3cUlPuAlbooe239hKQscuFWHtHp6z3yzTwLlYNzjpJjYd_8ijMd8ttpttwmQCr10su-4n646wt-Vp93B-Sm_tYNwG2vsSZn4rFr0RntyLx8ZKtloxxEYky0z1h6wrflMLXIygWh1WGomwQvHhrhxAPNuCXgeb_4xenPtlMV1-VQ8E2ZZtwf76yDtbefHcfyErLURaZH3g2izEH3vXcpCJaDQX0yCHsdZcgcpmQ0V4SsgQCKdbdxq-qM6nqNbGmS=s1600
+https://lh3.googleusercontent.com/gg/AATV_T45ItEiHebElzpe3WdAA3kKI5Ftc2RXXCDbUd5Dfk1qDpgfzaEmRpXpRpW-_BBonKwWLbwH9a1BtSJfCnslc6Vm2AWdH_A1Qow8TAgom3xmT7RicGDZksUu-NDYEg6jl-AumduuLvGGTjZfFfhUZpJNwQFdaCzd6MpJAdfnreY0vpSWf3l8LN30xx2IMvwcnsQg_F-ANSFRm90uy1m9j5uWzGzrXxPjCyfkkFSktTO9HTZVLl08btjHZoTfV1CkFAIUBr9WJrxAk3s7FrccJIOqqXSpBjlAQRiuYi_vb6gWfrqVWyzsYxLuicKYHqLUmMp2rOj8RKRhToErsiWju8_6=s1600
+https://lh3.googleusercontent.com/gg/AATV_T7Y4XIWvqUP-8rja2zVHTixJdOkLTH6WtjOP4TqwzNPtsK1TmZgE601LP4wa2j-51QRi73NVwg1InTuUzUgrKiRUCcE8ts2cK93HDrgyRmFXHvwqeEem9uQmjj2nOPTlADBrvYeTh3ZKSCDWEvTnnkEoLus5-MrF_6oUtM-dHNhIaU0KhuvP7NlArKHwEH71LfDUVcD3WQEfDtGMutWYP6MCG4Hh0MDUA9SIooMoRPEIYeCmK5WrF2JMySH38K77q4LSHpCok5yt37VRz24_OOZox67QPzMuvQhpGcOnzhY7Lonq_0kXm_3MKKUfVD0xjWZwU6QLTnwbNM8ywtaFBTd=s1600
+https://lh3.googleusercontent.com/gg/AATV_T7AGkokKk8j0iTiXB5gJanNvTmr0Hp7bT8JyKZS-Se5PxY2euo3a-d42oHPm9O0saAnkbl29dIystwSPnj9D-7OkAwPCX3JN8WNo2m5OMCRLTxO7P6w0CXImvOtoxgkEuY0gy-TjMwcJi606TXh66TGj-giq_Aa9g6VhsAAnf4Fedr9yZm03Ezq6wTW85wZFb7LBTtal1p7Tp4L3HHRfFUwB4yPnTQ_EtcoqzzgFs4wB50LDl2tcPibViZngyFes6elsvoB_utGgoDzxpPYm7wgjfe_0nCIB-0fJVv5us7EVIEZIZd5vWKGWRNdVbtKcCrbp6hFkgT5knsDZzvTBWm-=s1600
+https://lh3.googleusercontent.com/gg/AATV_T483RHAISYoTlP1i7uJynaua-BsdFnezbPccG8vmvASaobDlGVymv20BPysNGKdlD9OTvI1P4IXwA-sFhMlZJLe2dSSfcZE85KfiidfC4e7rJ8Cmux_kj_JkvVnl0cbGy4QbsCfMBtOQ02dJcyxdfHZU0YPqjCZjmMZvno3VodvY4AXhTq_DHKMx0m3huTovJRwG22tPUVmQFcskg3naXs0PnomqdatBnN7H0EDOHhDG0OfbYj3KZyoPMNq84M3vxsluKQ9fae_V0HG91Lku3qo8LCAsvD0SarNA0dO94TcKWEVKL-e9gNtEP8njI3y6_a55kncqlBoyM6bQmjdPJph=s1600
+https://lh3.googleusercontent.com/gg/AATV_T5jd9xay2jivKy82ZOizIZdb9-YPMwLpvmEFeeOu7xuuxfcOUIfXIaoxPXV3zZuURONP_yez5RAWMpRWDm1BmJxRSjiH5xXfpyrkcaqnoyz2otjq1lWZk1MG8KX90Voo-VwsaVLrtikYZiEO4YvJE8eyvtSDpTA0c5_6n1L06xvwwnv7nYvXVIk5hkpgl4Q5VsJ1o1VRg_N4Zdjz1hBMshDy7UlK6_i_CZ5goOnHBa0C7TF19TPABk1oYp9Ptk7Y2o_V2c1tb7cJ7nciwa915g_QoWppi8PiMz1AmggB7hvbXOwAXTSdVIJjo5fttI92OE0Z5zUFxN8jgBYgK30oFm8=s1600
+https://lh3.googleusercontent.com/gg/AATV_T7m82qd28KcYRSgvBmwBzV54sdhXE-joufTrlUDaUNw8k6891Gt3RR5CCkUuT_9mh8ucTYT_01fMuKVgQv3zXGey9h21J81Gf8GRouRX9zgRcfG4Y4rk3GqwW0NUmCLWL8as69OaJw_ADeSfm2mYnPsQTkHtafKGT931DYnX4PqviZlL6qRqi3BsXOnhAsJYBRKa-s5d4asEOfiYt7-qrPa8n-XtuyaQksdm3wGMaALbt0Cp6_oz6SnjxHp1TrVzL57-eAaBraYdgn59jh0nJ60Zn0KDZhr6JwndKL4FIWYthraCV3JO8iF8PYdgrBVfhQwYPEksH4CE-LoU9xMVlJv=s1600
+https://lh3.googleusercontent.com/gg/AATV_T5MO1SnWX-OAQMKuBB08EVCqzAa3Du3_6YbgbRMHzi3aB3-ubH0iYjq93gk_l_W7oIa0_C5CkrlKvR25M25T358hw39uLXo5hLn5zekz_z4Sa-M4tqqwR3N9pxLsbQdPbIgxDqyxZ6XpoVHuoj2D3JkrDPPco677GjAtPaSAFvQqh1TtWpdASoMQkQlgJ0TPfKk9cuSH5gV8l1QINR5YT-GQPSivn3W1pvzwjJ4xmaXYNkqADw8N0YxO3e-SkHoCCz1jHUvg1DceFp5szkrhBmADRfllSmLzaBvYdgg5EcTUVonTehfyM8LmInEAHheBvHcKtTopwDSVdYTjDqbu-Gm=s1600
+https://lh3.googleusercontent.com/gg/AATV_T5FnEbYqpM6ZqGVQyJoVhRoC0Qm9lLSM7pmhrhs3de1qKNp8ubteCzbsIaPonW8hhclAm6WreWQpLP6z8SRc_y7XsjkmcbZzj1tZt4KCfeK1dXc3TTqZb8i0oK-2is7TJciRWcPZet31zYaafXfS0Morysn6V2AEw-3F0rAkA_CpZAgwBWeSwsJR-cVbMfEEisF49-sJQcrUJpnzbA2Y9BwBcnumaePqguxook-9dwnUDHEqsF0SV979mny6ufuTHQHjtbXHbNsZ_Osj48Nk603l2Fn2u4hbYELcy1XmsCMzeROuDiYCHzYOlvQFRLGKtMaic6CFCW2eAIeJaDKobXX=s1600
+https://lh3.googleusercontent.com/gg/AATV_T4PUB6gmmRQffWwE6F-Mj4LB2x9ZMn1xvehTSF5ITokEwz4lOs297zcaT2osJGhZGo-BX9d6_pNIKWaEeAfDGpwO48DFRjjdVIEqlys-FhIpTJdsdQ7o7G873QMd_dfus0f827oxIr4C03wMvKYrp00b_hKBgnF1bf0Z1E4_b63mtxdrpggSIeU65kThh0meP5jeY8Xsg_wQObY4jU0W9-F3osUNeznzSfhEMMrp9YhmOVU3MVyQha5_EgjOEvpHKKR5gCSVq28CFuB1XAYW1akLezc_hEZwd74-dROnvbojL_lKMEr_GFGdbdnEzM3JPsVhw3M7aPKxeozII6SQfPF=s1600
+Python
+with open('extracted_site/index.html', 'r', encoding='utf-8') as f:
+    html = f.read()
+
+idx = html.find('bg-canvas')
+# find script tag referencing bg-canvas
+idx_script = html.find('bg-canvas', idx + 100)
+while idx_script != -1:
+    print(f"Found at {idx_script}:")
+    print(html[max(0, idx_script-200):min(len(html), idx_script+1500)])
+    print("="*50)
+    idx_script = html.find('bg-canvas', idx_script + 100)
+
+Code output
+Found at 37951:
+>
+<body>
+
+<div id="intro" aria-hidden="true"><div class="intro-in"><div class="intro-logo">df<span>.</span>portfolio<span>()</span></div><div class="intro-line"><i></i></div></div></div>
+
+<canvas id="bg-canvas"></canvas>
+<div class="grain"></div>
+<div class="vignette"></div>
+<div id="scroll-progress"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<nav>
+  <div class="logo">df<span>.</span>portfolio<span>()</span></div>
+  <div class="navlinks">
+    <a href="#about">01_about</a>
+    <a href="#skills">02_skills</a>
+    <a href="#projects">03_projects</a>
+    <a href="#experience">04_experience</a>
+    <a href="#certifications">05_certs</a>
+    <a href="#contact">06_contact</a>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle daylight mode" title="Day / night">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+  <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mMenu"><i></i><i></i></button>
+</nav>
+<div class="m-menu" id="mMenu" aria-hidden="true"><div class="m-menu-in"></div></div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <
+==================================================
+Found at 74870:
+de network ---------------- */
+window.__initBg = function(){
+  if(!window.THREE) return;   // background is optional: never let it break the rest of the site
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 700 ? 1.25 : 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.z = 14;
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const NODE_COUNT = window.innerWidth < 700 ? 60 : 140;
+  const positions = [];
+  const nodeGeo = new THREE.BufferGeometry();
+  const nodeArray = new Float32Array(NODE_COUNT * 3);
+
+  for(let i=0;i<NODE_COUNT;i++){
+    const r = 9 * Math.cbrt(Math.random());
+    const theta = Math.random()*Math.PI*2;
+    const phi = Math.acos((Math.random()*2)-1);
+    const x = r*Math.sin(phi)*Math.cos(theta);
+    const y = r*Math.sin(phi)*Math.sin(theta);
+    const z = r*Math.cos(phi);
+    nodeArray[i*3]=x; nodeArray[i*3+1]=y; nodeArray[i*3+2]=z;
+    positions.push(new THREE.Vector3(x,y,z));
+  }
+  nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodeArray, 3));
+
+  const nodeMat = new THREE.PointsMaterial({
+    color: 0xffb62e,
+    size: 0.11,
+    transparent:true,
+    opacity:0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite:false
+  });
+  const points = new THREE.Points(nodeGeo, nodeMat);
+  group.add(points);
+
+  // connecting lines between nearby nodes
+  const linePositions = [];
+  const MAX_DIST = 2.6;
+  for(le
+==================================================
+
+Python
+with open('extracted_site/index.html', 'r', encoding='utf-8') as f:
+    html = f.read()
+
+idx = html.find('window.__initBg = function(){')
+print(html[idx:idx+3000])
+
+Code output
+window.__initBg = function(){
+  if(!window.THREE) return;   // background is optional: never let it break the rest of the site
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 700 ? 1.25 : 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 100);
+  camera.position.z = 14;
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const NODE_COUNT = window.innerWidth < 700 ? 60 : 140;
+  const positions = [];
+  const nodeGeo = new THREE.BufferGeometry();
+  const nodeArray = new Float32Array(NODE_COUNT * 3);
+
+  for(let i=0;i<NODE_COUNT;i++){
+    const r = 9 * Math.cbrt(Math.random());
+    const theta = Math.random()*Math.PI*2;
+    const phi = Math.acos((Math.random()*2)-1);
+    const x = r*Math.sin(phi)*Math.cos(theta);
+    const y = r*Math.sin(phi)*Math.sin(theta);
+    const z = r*Math.cos(phi);
+    nodeArray[i*3]=x; nodeArray[i*3+1]=y; nodeArray[i*3+2]=z;
+    positions.push(new THREE.Vector3(x,y,z));
+  }
+  nodeGeo.setAttribute('position', new THREE.BufferAttribute(nodeArray, 3));
+
+  const nodeMat = new THREE.PointsMaterial({
+    color: 0xffb62e,
+    size: 0.11,
+    transparent:true,
+    opacity:0.85,
+    blending: THREE.AdditiveBlending,
+    depthWrite:false
+  });
+  const points = new THREE.Points(nodeGeo, nodeMat);
+  group.add(points);
+
+  // connecting lines between nearby nodes
+  const linePositions = [];
+  const MAX_DIST = 2.6;
+  for(let i=0;i<positions.length;i++){
+    for(let j=i+1;j<positions.length;j++){
+      if(positions[i].distanceTo(positions[j]) < MAX_DIST){
+        linePositions.push(positions[i].x, positions[i].y, positions[i].z);
+        linePositions.push(positions[j].x, positions[j].y, positions[j].z);
+      }
+    }
+  }
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
+  const lineMat = new THREE.LineBasicMaterial({ color:0x28e0c9, transparent:true, opacity:0.12 });
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  group.add(lines);
+
+  // faint outer sphere of dust
+  const dustGeo = new THREE.BufferGeometry();
+  const DUST = 300;
+  const dustArr = new Float32Array(DUST*3);
+  for(let i=0;i<DUST;i++){
+    const r = 16 + Math.random()*10;
+    const theta = Math.random()*Math.PI*2;
+    const phi = Math.acos((Math.random()*2)-1);
+    dustArr[i*3]= r*Math.sin(phi)*Math.cos(theta);
+    dustArr[i*3+1]= r*Math.sin(phi)*Math.sin(theta);
+    dustArr[i*3+2]= r*Math.cos(phi);
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustArr,3));
+  const dustMat = new THREE.PointsMaterial({ color:0x2c3550, size:0.06, transparent:true, opacity:0.5 });
+  const dust = new THREE.Points(dustGeo, dustMat);
+  scene.add(dust);
+  window.__b
+
+Got it! I checked your index.html and found the exact Three.js background network code inside window.__initBg.
+
+The reason it currently looks sparse with lots of empty gaps is that it only generates 140 nodes (60 on mobile) spread inside a sphere of radius 9, and only connects two nodes if they are closer than 2.6 units—with very faint connecting lines (opacity: 0.12).
+
+To fill in those gaps smoothly without making it look overloaded or hurting performance, here are the exact 4 lines to tweak inside window.__initBg in your index.html:
+
+JavaScript
+// 1. Increase node count (was: 60 mobile / 140 desktop)
+const NODE_COUNT = window.innerWidth < 700 ? 110 : 230;
+
+// 2. Keep the same radius (9), or widen slightly to 10 so it reaches closer to the edges
+const r = 10 * Math.cbrt(Math.random());
+
+// 3. Increase max connection distance so fewer nodes are isolated (was: 2.6)
+const MAX_DIST = 3.2;
+
+// 4. Make the connecting lines slightly clearer (was: 0.12)
+const lineMat = new THREE.LineBasicMaterial({ color: 0x28e0c9, transparent: true, opacity: 0.18 });
+You can also bump the background dust particles from const DUST = 300; to const DUST = 450; for a slightly fuller outer layer.
+
+Once you update those values in index.html and push the change to GitHub, the exact same amber-and-teal 3D network will stay identical in style and movement—just much more connected and cohesive across the screen.
+
+What's the second change you wanted to make to the HTML?
+
+I don't get it. What are you doing this? I say fix the HTML code and you convert this into a Python code. What? What is it?
+
+That was actually JavaScript (not Python), and it's already inside your index.html file inside the <script> tag—I just showed you the 4 lines to change so you could edit them yourself.
+
+Here is the updated index.html file ready to download and upload straight to GitHub, with the fuller background network already applied (more nodes, wider reach, longer connection distance, and slightly brighter lines so there aren't big empty gaps).
+
+Wait—let me make that file for you right now:
+
+I've updated your index.html directly with the fuller background network (more nodes, wider reach, longer connection distance, and slightly brighter lines so those gaps are filled in). Just replace your existing index.html on GitHub with this one:
+
+HTML icon
+index
+ HTML 
+What's the second change you wanted to make?
+
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1231,13 +1806,13 @@ window.__initBg = function(){
   const group = new THREE.Group();
   scene.add(group);
 
-  const NODE_COUNT = window.innerWidth < 700 ? 60 : 140;
+  const NODE_COUNT = window.innerWidth < 700 ? 110 : 230;
   const positions = [];
   const nodeGeo = new THREE.BufferGeometry();
   const nodeArray = new Float32Array(NODE_COUNT * 3);
 
   for(let i=0;i<NODE_COUNT;i++){
-    const r = 9 * Math.cbrt(Math.random());
+    const r = 10 * Math.cbrt(Math.random());
     const theta = Math.random()*Math.PI*2;
     const phi = Math.acos((Math.random()*2)-1);
     const x = r*Math.sin(phi)*Math.cos(theta);
@@ -1261,7 +1836,7 @@ window.__initBg = function(){
 
   // connecting lines between nearby nodes
   const linePositions = [];
-  const MAX_DIST = 2.6;
+  const MAX_DIST = 3.2;
   for(let i=0;i<positions.length;i++){
     for(let j=i+1;j<positions.length;j++){
       if(positions[i].distanceTo(positions[j]) < MAX_DIST){
@@ -1272,13 +1847,13 @@ window.__initBg = function(){
   }
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePositions), 3));
-  const lineMat = new THREE.LineBasicMaterial({ color:0x28e0c9, transparent:true, opacity:0.12 });
+  const lineMat = new THREE.LineBasicMaterial({ color:0x28e0c9, transparent:true, opacity:0.18 });
   const lines = new THREE.LineSegments(lineGeo, lineMat);
   group.add(lines);
 
   // faint outer sphere of dust
   const dustGeo = new THREE.BufferGeometry();
-  const DUST = 300;
+  const DUST = 450;
   const dustArr = new Float32Array(DUST*3);
   for(let i=0;i<DUST;i++){
     const r = 16 + Math.random()*10;
@@ -1538,7 +2113,7 @@ window.__initBg = function(){
       m.dustMat.color.set(0x8c8166); m.dustMat.opacity = 0.55;
     } else {
       m.nodeMat.color.set(0xffb62e); m.nodeMat.size = 0.11; m.nodeMat.opacity = 0.85; m.nodeMat.blending = THREE.AdditiveBlending;
-      m.lineMat.color.set(0x28e0c9); m.lineMat.opacity = 0.12;
+      m.lineMat.color.set(0x28e0c9); m.lineMat.opacity = 0.18;
       m.dustMat.color.set(0x2c3550); m.dustMat.opacity = 0.5;
     }
     m.nodeMat.needsUpdate = true;
@@ -1808,3 +2383,5 @@ window.__initBg = function(){
 </script>
 </body>
 </html>
+index.html
+Displaying index.html.
